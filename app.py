@@ -7,7 +7,7 @@ import chromadb
 from groq import Groq
 
 # ---------- Settings: paste your Groq key here ----------
-GROQ_API_KEY = "PASTE_YOUR_GROQ_KEY"
+
 
 st.set_page_config(page_title="Chat with your PDF", page_icon="📄", layout="centered")
 
@@ -185,8 +185,7 @@ Notes:
 
 Question: {question}"""
     try:
-        ai = Groq(api_key=st.secrets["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"])
-
+        ai = Groq(api_key=st.secrets["GROQ_API_KEY"])
         response = ai.chat.completions.create(
             model="openai/gpt-oss-20b",
             messages=[{"role": "user", "content": prompt}]
@@ -305,3 +304,4 @@ if question:
 
 st.markdown('<div class="foot">Read → Cut → Store → Search → Ask · Built with RAG by Error Makes Clever</div>',
             unsafe_allow_html=True)
+
