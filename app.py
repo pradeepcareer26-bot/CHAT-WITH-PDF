@@ -186,7 +186,6 @@ Notes:
 Question: {question}"""
     try:
         ai = Groq(api_key=st.secrets["GROQ_API_KEY"])
-
         response = ai.chat.completions.create(
             model="openai/gpt-oss-20b",
             messages=[{"role": "user", "content": prompt}]
