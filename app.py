@@ -1,3 +1,12 @@
+# Streamlit Cloud has an old SQLite that ChromaDB can't use.
+# These lines swap in a newer one there. On Mac and Windows they do nothing.
+try:
+    __import__("pysqlite3")
+    import sys
+    sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")
+except ImportError:
+    pass
+
 import hashlib
 import html
 import io
@@ -5,9 +14,6 @@ import streamlit as st
 from pypdf import PdfReader
 import chromadb
 from groq import Groq
-
-# ---------- Settings: paste your Groq key here ----------
-
 
 st.set_page_config(page_title="Chat with your PDF", page_icon="📄", layout="centered")
 
@@ -192,7 +198,7 @@ Question: {question}"""
         )
         answer, error = response.choices[0].message.content, False
     except Exception:
-        answer, error = "Couldn't reach the AI. Check that your Groq API key is pasted correctly at the top of the file.", True
+        answer, error = "Couldn't reach the AI. Check that GROQ_API_KEY is saved in your app’s Secrets on Streamlit.", True
     return {"question": question, "answer": answer, "error": error, "found": found}
 
 
